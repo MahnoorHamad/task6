@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "Task6_RBAC",
+    "_postman_id": "c1b6b1da-0000-0000-0000-task6rbac",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/auth/register",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "auth",
+            "register"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Viewer 1\",\n  \"email\":\"viewer1@example.com\",\n  \"password\":\"Viewer@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login (admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/auth/login",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\":\"admin@example.com\",\n  \"password\":\"Admin@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Me",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/auth/me",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "auth",
+            "me"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/auth/logout",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "auth",
+            "logout"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Users (admin)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/admin/users",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "admin",
+            "users"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Posts (viewer)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/viewer/posts",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "viewer",
+            "posts"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Post (editor/admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/editor/posts",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "editor",
+            "posts"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\":\"Hello\",\n  \"body\":\"World\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Update Post (editor/admin)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/editor/posts/1",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "editor",
+            "posts",
+            "1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\":\"Updated\",\n  \"body\":\"New text\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete Post (admin)",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base}}/admin/posts/1",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "admin",
+            "posts",
+            "1"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost/task6/api"
+    }
+  ]
+}
